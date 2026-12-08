@@ -1,0 +1,544 @@
+2026-12-07 18:35:51,105 ERROR frappe Could not take error snapshot: No module named 'sentry_sdk'
+Site: mysite.localhost
+Form Dict: {}
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 20, in get_response
+    return renderer_instance.render()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 84, in render
+    html = self.get_html()
+           ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 554, in cache_html_decorator
+    html = func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 101, in get_html
+    html = self.render_template()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 236, in render_template
+    html = frappe.render_template(self.source, self.context, safe_render=safe_render)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja.py", line 115, in render_template
+    return get_jenv(restrict_globals=restrict_globals).from_string(template).render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 63, in top-level template code
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/web.html", line 1, in top-level template code
+    {% extends base_template_path %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 23, in top-level template code
+    {%- block head -%}
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 24, in block 'head'
+    {% include "templates/includes/head.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/includes/head.html", line 9, in top-level template code
+    {{ include_style('website.bundle.css') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 118, in include_style
+    path = bundled_asset(path)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 136, in bundled_asset
+    path = bundled_assets.get(path) or path
+           ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/app.py", line 172, in application
+    response = get_response()
+               ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 23, in get_response
+    return handle_exception(e, endpoint, path, http_status_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/permissions.py", line 904, in wrapper
+    return fn(e, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 37, in handle_exception
+    return ErrorPage(exception=e).render()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 84, in render
+    html = self.get_html()
+           ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 554, in cache_html_decorator
+    html = func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 101, in get_html
+    html = self.render_template()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 236, in render_template
+    html = frappe.render_template(self.source, self.context, safe_render=safe_render)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja.py", line 115, in render_template
+    return get_jenv(restrict_globals=restrict_globals).from_string(template).render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 1, in top-level template code
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/web.html", line 1, in top-level template code
+    {% extends base_template_path %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 23, in top-level template code
+    {%- block head -%}
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 24, in block 'head'
+    {% include "templates/includes/head.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/includes/head.html", line 9, in top-level template code
+    {{ include_style('website.bundle.css') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 118, in include_style
+    path = bundled_asset(path)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 136, in bundled_asset
+    path = bundled_assets.get(path) or path
+           ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 86, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 39, in log_error
+    from frappe.utils.sentry import capture_exception
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/sentry.py", line 6, in <module>
+    from sentry_sdk import capture_message as sentry_capture_message
+ModuleNotFoundError: No module named 'sentry_sdk'
+2026-12-07 18:36:34,916 ERROR frappe Could not take error snapshot: No module named 'sentry_sdk'
+Site: mysite.localhost
+Form Dict: {}
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 20, in get_response
+    return renderer_instance.render()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 84, in render
+    html = self.get_html()
+           ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 554, in cache_html_decorator
+    html = func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 101, in get_html
+    html = self.render_template()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 236, in render_template
+    html = frappe.render_template(self.source, self.context, safe_render=safe_render)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja.py", line 115, in render_template
+    return get_jenv(restrict_globals=restrict_globals).from_string(template).render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 63, in top-level template code
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/web.html", line 1, in top-level template code
+    {% extends base_template_path %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 23, in top-level template code
+    {%- block head -%}
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 24, in block 'head'
+    {% include "templates/includes/head.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/includes/head.html", line 9, in top-level template code
+    {{ include_style('website.bundle.css') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 118, in include_style
+    path = bundled_asset(path)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 136, in bundled_asset
+    path = bundled_assets.get(path) or path
+           ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/app.py", line 172, in application
+    response = get_response()
+               ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 23, in get_response
+    return handle_exception(e, endpoint, path, http_status_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/permissions.py", line 904, in wrapper
+    return fn(e, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 37, in handle_exception
+    return ErrorPage(exception=e).render()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 84, in render
+    html = self.get_html()
+           ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 554, in cache_html_decorator
+    html = func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 101, in get_html
+    html = self.render_template()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 236, in render_template
+    html = frappe.render_template(self.source, self.context, safe_render=safe_render)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja.py", line 115, in render_template
+    return get_jenv(restrict_globals=restrict_globals).from_string(template).render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 1, in top-level template code
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/web.html", line 1, in top-level template code
+    {% extends base_template_path %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 23, in top-level template code
+    {%- block head -%}
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/base.html", line 24, in block 'head'
+    {% include "templates/includes/head.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/templates/includes/head.html", line 9, in top-level template code
+    {{ include_style('website.bundle.css') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 118, in include_style
+    path = bundled_asset(path)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/jinja_globals.py", line 136, in bundled_asset
+    path = bundled_assets.get(path) or path
+           ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 86, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 39, in log_error
+    from frappe.utils.sentry import capture_exception
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/sentry.py", line 6, in <module>
+    from sentry_sdk import capture_message as sentry_capture_message
+ModuleNotFoundError: No module named 'sentry_sdk'
+2026-12-08 08:03:23,147 ERROR frappe Could not take error snapshot: No module named 'sentry_sdk.hub'
+Site: mysite.localhost
+Form Dict: {}
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 691, in connect
+    sock = socket.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 19, in get_response
+    endpoint, renderer_instance = path_resolver.resolve()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/path_resolver.py", line 49, in resolve
+    resolve_redirect(self.path, request.query_string)
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/path_resolver.py", line 132, in resolve_redirect
+    redirects += frappe.get_all(
+                 ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2066, in get_all
+    return get_list(doctype, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2041, in get_list
+    return frappe.model.db_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 429, in execute
+    result = self.build_and_run()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 478, in build_and_run
+    return frappe.db.sql(
+           ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 221, in sql
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 112, in connect
+    self._conn: MariadbConnection | PostgresConnection = self.get_connection()
+                                                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 108, in get_connection
+    conn = self._get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 114, in _get_connection
+    return self.create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 117, in create_connection
+    return pymysql.connect(**self.get_connection_settings())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 378, in __init__
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 754, in connect
+    raise exc
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 691, in connect
+    sock = socket.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/app.py", line 172, in application
+    response = get_response()
+               ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 23, in get_response
+    return handle_exception(e, endpoint, path, http_status_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/permissions.py", line 904, in wrapper
+    return fn(e, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 37, in handle_exception
+    return ErrorPage(exception=e).render()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 84, in render
+    html = self.get_html()
+           ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 554, in cache_html_decorator
+    html = func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 92, in get_html
+    self.init_context()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/error_page.py", line 14, in init_context
+    super().init_context()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/base_template_page.py", line 15, in init_context
+    self.context.update(get_website_settings())
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/doctype/website_settings/website_settings.py", line 264, in get_website_settings
+    context.boot = get_boot_data()
+                   ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 189, in get_boot_data
+    apps = get_apps() or []
+           ^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/typing_validations.py", line 32, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/apps.py", line 20, in get_apps
+    allowed_workspaces = get_workspace_sidebar_items().get("pages")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/typing_validations.py", line 32, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/desk/desktop.py", line 464, in get_workspace_sidebar_items
+    all_pages = frappe.get_all(
+                ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2066, in get_all
+    return get_list(doctype, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2041, in get_list
+    return frappe.model.db_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 429, in execute
+    result = self.build_and_run()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 478, in build_and_run
+    return frappe.db.sql(
+           ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 221, in sql
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 112, in connect
+    self._conn: MariadbConnection | PostgresConnection = self.get_connection()
+                                                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 108, in get_connection
+    conn = self._get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 114, in _get_connection
+    return self.create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 117, in create_connection
+    return pymysql.connect(**self.get_connection_settings())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 378, in __init__
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 754, in connect
+    raise exc
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 86, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 39, in log_error
+    from frappe.utils.sentry import capture_exception
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/sentry.py", line 14, in <module>
+    from sentry_sdk.hub import Hub
+ModuleNotFoundError: No module named 'sentry_sdk.hub'
+2026-12-08 08:04:53,494 ERROR frappe Could not take error snapshot: No module named 'sentry_sdk.hub'
+Site: mysite.localhost
+Form Dict: {}
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 691, in connect
+    sock = socket.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 19, in get_response
+    endpoint, renderer_instance = path_resolver.resolve()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/path_resolver.py", line 49, in resolve
+    resolve_redirect(self.path, request.query_string)
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/path_resolver.py", line 132, in resolve_redirect
+    redirects += frappe.get_all(
+                 ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2066, in get_all
+    return get_list(doctype, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2041, in get_list
+    return frappe.model.db_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 429, in execute
+    result = self.build_and_run()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 478, in build_and_run
+    return frappe.db.sql(
+           ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 221, in sql
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 112, in connect
+    self._conn: MariadbConnection | PostgresConnection = self.get_connection()
+                                                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 108, in get_connection
+    conn = self._get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 114, in _get_connection
+    return self.create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 117, in create_connection
+    return pymysql.connect(**self.get_connection_settings())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 378, in __init__
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 754, in connect
+    raise exc
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 691, in connect
+    sock = socket.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/codespace/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/app.py", line 172, in application
+    response = get_response()
+               ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 23, in get_response
+    return handle_exception(e, endpoint, path, http_status_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/permissions.py", line 904, in wrapper
+    return fn(e, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/serve.py", line 37, in handle_exception
+    return ErrorPage(exception=e).render()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 84, in render
+    html = self.get_html()
+           ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 554, in cache_html_decorator
+    html = func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/template_page.py", line 92, in get_html
+    self.init_context()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/error_page.py", line 14, in init_context
+    super().init_context()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/page_renderers/base_template_page.py", line 15, in init_context
+    self.context.update(get_website_settings())
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/doctype/website_settings/website_settings.py", line 264, in get_website_settings
+    context.boot = get_boot_data()
+                   ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/website/utils.py", line 189, in get_boot_data
+    apps = get_apps() or []
+           ^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/typing_validations.py", line 32, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/apps.py", line 20, in get_apps
+    allowed_workspaces = get_workspace_sidebar_items().get("pages")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/typing_validations.py", line 32, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/desk/desktop.py", line 464, in get_workspace_sidebar_items
+    all_pages = frappe.get_all(
+                ^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2066, in get_all
+    return get_list(doctype, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/__init__.py", line 2041, in get_list
+    return frappe.model.db_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 429, in execute
+    result = self.build_and_run()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/model/db_query.py", line 478, in build_and_run
+    return frappe.db.sql(
+           ^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 221, in sql
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/database.py", line 112, in connect
+    self._conn: MariadbConnection | PostgresConnection = self.get_connection()
+                                                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 108, in get_connection
+    conn = self._get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 114, in _get_connection
+    return self.create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/database/mariadb/database.py", line 117, in create_connection
+    return pymysql.connect(**self.get_connection_settings())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 378, in __init__
+    self.connect()
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/.venv/lib/python3.12/site-packages/pymysql/connections.py", line 754, in connect
+    raise exc
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 86, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/error.py", line 39, in log_error
+    from frappe.utils.sentry import capture_exception
+  File "/workspaces/Frappe-HRMS/my-hrms-work/manual-bench/apps/frappe/frappe/utils/sentry.py", line 14, in <module>
+    from sentry_sdk.hub import Hub
+ModuleNotFoundError: No module named 'sentry_sdk.hub'
